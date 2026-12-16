@@ -35,5 +35,5 @@ export const links = {
   email: 'assessoria@donnagency.com',
   instagram: 'https://instagram.com/kareenguimaraess',
   tiktok: 'https://www.tiktok.com/@kareenguimaraess',
-  dev: 'https://portfolio-isac-dev.vercel.app/',
+  dev: 'https://www.isacdev.com.br/',
 };
