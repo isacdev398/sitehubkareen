@@ -18,7 +18,7 @@ h1{font-size:min(17.5vw,6.25rem);line-height:.95;letter-spacing:-.02em;margin:2p
 .dev{font-size:.875rem;margin-top:8px}
 
 /* O estojo e os tons: cada cupom é uma cor da paleta */
-.caixa{--raio:26px;position:relative;border-radius:var(--raio);background:var(--vinho);view-transition-name:paleta}
+.caixa{--raio:26px;position:relative;border-radius:var(--raio);background:var(--vinho);container-type:inline-size;view-transition-name:paleta}
 .vitrine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
 .vitrine astro-island{display:contents}
 .estojo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:14px 14px 12px;color:var(--claro)}
@@ -46,7 +46,7 @@ h1{font-size:min(17.5vw,6.25rem);line-height:.95;letter-spacing:-.02em;margin:2p
   border-radius:50%;
   background:radial-gradient(24% 13% at 34% 17%,rgb(255 255 255/.75),transparent),var(--t);
   box-shadow:inset -5px -8px 14px rgb(40 0 14/.3),inset 3px 4px 8px rgb(255 255 255/.25);
-  font-size:clamp(.75rem,3.6vw,1.125rem);
+  font-size:clamp(.6875rem,3.6vw,1.125rem);
   transform-origin:50% -14px;
 }
 .natal .tom::before{content:"";position:absolute;left:50%;top:-6px;width:20px;height:9px;margin-left:-10px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#b98a3e,#f5dfae 45%,#b98a3e)}
@@ -58,15 +58,19 @@ h1{font-size:min(17.5vw,6.25rem);line-height:.95;letter-spacing:-.02em;margin:2p
 .caixa.com-3d .tom{background:none;box-shadow:none}
 .caixa.com-3d .tom::before,.caixa.com-3d .estojo button::before{display:none}
 
+/* Tablet em pé e celular deitado: uma coluna, sem bolas gigantes */
+@media(min-width:560px) and (max-width:799px){.pagina{max-width:34rem;margin:auto}}
+
 @media(min-width:800px){
-  .pagina{min-height:100vh;display:grid;grid-template-columns:minmax(0,24rem) min(36rem,74vh);align-content:center;justify-content:center;column-gap:clamp(40px,7vw,120px);padding-block:32px}
+  .pagina{min-height:100vh;display:grid;grid-template-columns:minmax(0,24rem) clamp(20rem,74vh,min(36rem,52vw));align-content:center;justify-content:center;column-gap:clamp(40px,7vw,120px);padding:32px max(var(--margem),4vw)}
   .topo{align-self:center}
   .dev{justify-self:end;grid-column:2}
   h1{font-size:clamp(4rem,8vw,6.25rem)}
   .caixa{--raio:34px}
   .estojo{gap:18px 16px;padding:22px 22px 16px}
-  .tom{border-radius:18px;font-size:1.1875rem}
-  .marca{font-size:1rem}
-  .natal .pagina{grid-template-columns:minmax(0,24rem) min(34rem,calc((100vh - 124px)/1.36))}
+  .tom{border-radius:18px;font-size:1rem;font-size:clamp(.75rem,4.4cqw,1.1875rem)}
+  .marca{font-size:.875rem;font-size:clamp(.8125rem,4.1cqw,1rem)}
+  .natal .pagina{grid-template-columns:minmax(0,24rem) clamp(20rem,calc((100vh - 124px)/1.36),min(34rem,52vw))}
+  .natal .tom{font-size:.875rem;font-size:clamp(.75rem,3.9cqw,1.1875rem)}
   .natal .tom::before{width:26px;height:11px;top:-8px;margin-left:-13px}
 }

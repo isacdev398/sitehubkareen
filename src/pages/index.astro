@@ -24,8 +24,8 @@ const previas = JSON.stringify({
   descricaoPrevia="Curso de automaquiagem, cupons de desconto e contato para publicidade."
 >
   <Fragment slot="head">
-    <!-- Abertura: uma vez por visita, e nunca para quem prefere menos movimento -->
-    <script is:inline>try{const h=document.documentElement,q=location.search.includes("abertura");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(q||!sessionStorage.getItem("abertura")&&!document.referrer.startsWith(location.origin)))h.classList.add("abrindo","espera");sessionStorage.setItem("abertura","1")}catch{}</script>
+    <!-- Abertura: toda vez que a página é aberta ou recarregada. Não repete ao voltar dos cupons, nem para quem prefere menos movimento. -->
+    <script is:inline>try{const n=performance.getEntriesByType("navigation")[0]?.type,voltou=n=="back_forward"||n!="reload"&&document.referrer.startsWith(location.origin);if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!voltou||location.search.includes("abertura")))document.documentElement.classList.add("abrindo","espera")}catch{}</script>
     <script is:inline type="application/ld+json" set:html={pessoa} />
     <script is:inline type="speculationrules" set:html={previas} />
   </Fragment>
@@ -34,8 +34,8 @@ const previas = JSON.stringify({
 
   <div class="foto">
     <picture>
-      <source type="image/avif" srcset="/img/kareen-480.avif 480w, /img/kareen-856.avif 856w" sizes="(min-width:800px) 48vw, 100vw" />
-      <source type="image/webp" srcset="/img/kareen-480.webp 480w, /img/kareen-856.webp 856w" sizes="(min-width:800px) 48vw, 100vw" />
+      <source type="image/avif" srcset="/img/kareen-480.avif 480w, /img/kareen-856.avif 856w" sizes="(min-width:750px) max(48vw, 67vh), 100vw" />
+      <source type="image/webp" srcset="/img/kareen-480.webp 480w, /img/kareen-856.webp 856w" sizes="(min-width:750px) max(48vw, 67vh), 100vw" />
       <img src="/kareenfoto.jpeg" width="856" height="1280" fetchpriority="high" alt="Kareen Guimarães com maquiagem em tons de rosa e a mão apoiada no queixo" />
     </picture>
     <img class="guirlanda" src="/img/guirlanda.svg" width="400" height="66" alt="" />

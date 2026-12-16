@@ -215,7 +215,7 @@ function Enquadrar() {
 export default function BatomCena({ cor, ativo, aoAprontar, aoTrocar }: Props) {
   const calmo = useMemo(movimentoReduzido, []);
   // No celular o quadro é pequeno, mas cresce na abertura: precisa de mais pontos
-  const nitidez = useMemo(() => (innerWidth < 1240 ? 4.5 : Math.min(2, Math.max(1.25, devicePixelRatio))), []);
+  const nitidez = useMemo(() => (innerWidth < 1240 ? 4.5 : Math.min(2.5, Math.max(1.75, devicePixelRatio))), []);
   return (
     <Canvas
       aria-hidden="true"

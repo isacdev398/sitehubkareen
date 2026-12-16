@@ -1,5 +1,5 @@
 // Abertura da página inicial: o batom 3D entra, pinta a tela e a tinta se junta até virar o botão do curso.
-// Roda uma vez por visita. Toque, tecla ou rolagem aceleram. Para rever: abra o site com ?abertura no fim.
+// Roda sempre que a página é aberta ou recarregada, menos na volta dos cupons. Toque, tecla ou rolagem aceleram.
 import { criarTinta } from './tinta';
 
 const raiz = document.documentElement;
@@ -202,7 +202,14 @@ if (cortina && raiz.classList.contains('abrindo')) {
   if (document.querySelector('.batom.pronto')) comecar();
   else {
     document.addEventListener('batom-pronto', comecar, { once: true });
-    setTimeout(comecar, ESPERA_MAXIMA);
+    // Aba aberta em segundo plano: só conta o tempo quando a pessoa olhar para ela
+    const contar = () => {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', contar);
+      setTimeout(comecar, ESPERA_MAXIMA);
+    };
+    document.addEventListener('visibilitychange', contar);
+    contar();
     // Quem toca enquanto carrega não quer esperar
     addEventListener('pointerdown', comecar, { once: true });
   }
