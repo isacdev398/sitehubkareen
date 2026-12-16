@@ -1,0 +1,72 @@
+/* Chegando aos cupons: o batom atravessa a tela da direita para a esquerda */
+:root{--sai:var(--tinta-esquerda);--entra:var(--tinta-direita);--de:0%;--ate:100%}
+/* A paleta cresce sólida, sem misturar com a miniatura */
+::view-transition-old(paleta){display:none}
+::view-transition-new(paleta){animation:none;mix-blend-mode:normal}
+::view-transition-old(batom){animation:atravessar .85s cubic-bezier(.5,.1,.3,1) both}
+@keyframes atravessar{
+  45%{transform:translate(-45vw,-4vh) rotate(16deg) scale(1.7)}
+  to{transform:translate(-160vw,6vh) rotate(24deg) scale(1.9)}
+}
+
+.pagina{padding:8px var(--margem) calc(20px + env(safe-area-inset-bottom))}
+:root{--margem:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.voltar,.dev{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.voltar svg{width:18px;height:18px}
+h1{font-size:min(17.5vw,6.25rem);line-height:.95;letter-spacing:-.02em;margin:2px 0 0 -.03em}
+.ajuda{margin:10px 0 20px;max-width:24rem;font-size:1.0625rem;text-wrap:balance}
+.dev{font-size:.875rem;margin-top:8px}
+
+/* O estojo e os tons: cada cupom é uma cor da paleta */
+.caixa{--raio:26px;position:relative;border-radius:var(--raio);background:var(--vinho);view-transition-name:paleta}
+.vitrine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden}
+.vitrine astro-island{display:contents}
+.estojo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:14px 14px 12px;color:var(--claro)}
+.estojo button{position:relative;display:block;width:100%;border:0;background:none;cursor:pointer;text-align:center}
+.estojo button:focus-visible{outline-color:var(--claro);border-radius:14px}
+.tom{
+  position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:14px;
+  background:var(--t);color:var(--c,var(--vinho));
+  box-shadow:inset 0 3px 5px rgb(40 0 14/.38),inset 0 -2px 2px rgb(255 255 255/.3);
+  font-size:clamp(.8rem,4vw,1.1875rem);letter-spacing:.01em;
+}
+.codigo{display:grid}
+.codigo::after{content:"Copiado";position:absolute;inset:0;display:grid;place-items:center;visibility:hidden}
+.copiado .codigo{visibility:hidden}
+.copiado .codigo::after{visibility:visible}
+.marca{display:block;padding:7px 0 4px;font-size:.9375rem;line-height:1.2;overflow-wrap:anywhere}
+@media(hover:hover){
+  .estojo button:hover .marca,.voltar:hover,.dev:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+/* Natal: cada tom vira uma bola. Esta versão em CSS aparece até o 3D carregar, ou no lugar dele. */
+.natal .guirlanda{display:block;position:absolute;top:0;left:0;width:100%;height:auto;border-radius:var(--raio) var(--raio) 0 0;pointer-events:none}
+.natal .estojo{padding-top:20%;row-gap:20px}
+.natal .tom{
+  border-radius:50%;
+  background:radial-gradient(24% 13% at 34% 17%,rgb(255 255 255/.75),transparent),var(--t);
+  box-shadow:inset -5px -8px 14px rgb(40 0 14/.3),inset 3px 4px 8px rgb(255 255 255/.25);
+  font-size:clamp(.75rem,3.6vw,1.125rem);
+  transform-origin:50% -14px;
+}
+.natal .tom::before{content:"";position:absolute;left:50%;top:-6px;width:20px;height:9px;margin-left:-10px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#b98a3e,#f5dfae 45%,#b98a3e)}
+.natal .estojo button::before{content:"";position:absolute;left:50%;top:-17px;width:2px;height:12px;margin-left:-1px;background:#e0bd7c}
+.natal .caixa:not(.com-3d) .copiado .tom{animation:balanco .9s ease-out}
+@keyframes balanco{20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(2.5deg)}}
+
+/* Com o 3D pronto, o desenho em CSS sai e fica só o código por cima */
+.caixa.com-3d .tom{background:none;box-shadow:none}
+.caixa.com-3d .tom::before,.caixa.com-3d .estojo button::before{display:none}
+
+@media(min-width:800px){
+  .pagina{min-height:100vh;display:grid;grid-template-columns:minmax(0,24rem) min(36rem,74vh);align-content:center;justify-content:center;column-gap:clamp(40px,7vw,120px);padding-block:32px}
+  .topo{align-self:center}
+  .dev{justify-self:end;grid-column:2}
+  h1{font-size:clamp(4rem,8vw,6.25rem)}
+  .caixa{--raio:34px}
+  .estojo{gap:18px 16px;padding:22px 22px 16px}
+  .tom{border-radius:18px;font-size:1.1875rem}
+  .marca{font-size:1rem}
+  .natal .pagina{grid-template-columns:minmax(0,24rem) min(34rem,calc((100vh - 124px)/1.36))}
+  .natal .tom::before{width:26px;height:11px;top:-8px;margin-left:-13px}
+}

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Vitrine from '../componentes/Vitrine';
+import { cupons, links } from '../dados';
+import '../estilos/cupons.css';
+---
+<Base
+  titulo="Cupons de desconto | Kareen Guimarães"
+  descricao="Cupons da Kareen Guimarães para Sallve, Vizzela, Braé, Ollie, Guava e outras marcas de beleza. Toque para copiar o código."
+  caminho="/cupons.html"
+  tituloPrevia="Cupons da Kareen Guimarães"
+  descricaoPrevia="Sallve, Vizzela, Braé, Ollie, Guava e outras marcas. Toque para copiar o código."
+>
+  <div class="pagina">
+    <header class="topo">
+      <a class="voltar" href="/">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9h-13M8 3.5 2.5 9 8 14.5" /></svg>Voltar</a>
+      <h1>Cupons</h1>
+      <p class="ajuda">Toque em <span class="sem-natal">um tom</span><span class="so-natal">uma bola de Natal</span> para copiar o código e cole no carrinho da loja.</p>
+    </header>
+
+    <main>
+      <div class="caixa">
+        <div class="vitrine"><Vitrine client:idle cores={cupons.map((c) => c.cor)} /></div>
+        <ul class="estojo">
+          {cupons.map((c) => (
+            <li>
+              <button type="button" data-copiar={c.codigo} data-marca={c.marca} style={`--t:${c.cor}${c.textoClaro ? ';--c:#fff1ee' : ''}`}>
+                <span class="so-leitor">Copiar cupom</span>
+                <span class="tom" translate="no"><span class="codigo">{c.codigo}</span></span>
+                <span class="marca" translate="no">{c.marca}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <img class="guirlanda" src="/img/guirlanda.svg" width="400" height="66" alt="" />
+      </div>
+    </main>
+
+    <a class="dev" href={links.dev} target="_blank" rel="noopener" translate="no">isac.dev</a>
+  </div>
+</Base>

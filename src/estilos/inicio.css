@@ -1,0 +1,112 @@
+/* Voltando dos cupons: a passada vai da esquerda para a direita */
+:root{--sai:var(--tinta-direita);--entra:var(--tinta-esquerda);--de:100%;--ate:0%}
+::view-transition-new(batom){animation:chegar 1s cubic-bezier(.4,.1,.2,1) both}
+@keyframes chegar{
+  from{transform:translate(-130vw,10vh) rotate(-24deg) scale(1.8)}
+  60%{transform:translate(0,2vh) rotate(-10deg) scale(1.35)}
+}
+
+/* Abertura: cobre a tela até o batom pintar. Se o script falhar, sai sozinha. */
+.abrindo{scrollbar-width:none}
+.cortina{display:none}
+.abrindo .cortina{position:fixed;z-index:50;inset:0;display:grid;place-items:center;background:var(--blush);animation:desistir .4s 6s forwards}
+.abrindo .cortina.no-ar{animation:none}
+.cortina span{font:400 min(25vw,17rem)/normal Yeseva,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.cortina canvas{position:absolute;inset:0;width:100%;height:100%}
+.abrindo .cortina.pintando{background:none}
+.cortina.pintando span{visibility:hidden}
+@keyframes desistir{to{opacity:0;visibility:hidden}}
+.com-batom .palco{z-index:60}
+.com-batom .batom{pointer-events:none;will-change:transform}
+.espera .nome span,.espera .foto picture img{animation-play-state:paused}
+
+/* Onda de cor ao tocar no batom: passa por trás do texto */
+.onda{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
+
+/* Foto */
+.foto{position:relative;overflow:hidden}
+.foto picture{display:contents}
+.foto picture img{display:block;width:100%;height:clamp(220px,39svh,620px);object-fit:cover;object-position:50% 24%;background:#b5a08d;animation:assentar 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes assentar{from{transform:scale(1.09)}}
+
+/* Apresentação */
+main{position:relative;padding:22px var(--margem) calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:min(16.6vw,6.5rem);line-height:.92;letter-spacing:-.02em;margin-left:-.03em}
+.nome{display:block;overflow:hidden;padding:.12em .05em .1em 0;margin:-.12em 0 -.1em}
+.nome span{display:block;animation:subir .8s cubic-bezier(.2,.8,.2,1) backwards}
+.nome+.nome span{animation-delay:.09s}
+@keyframes subir{from{transform:translateY(60%)}}
+.bio{margin-top:12px;font-size:1.0625rem;text-wrap:balance}
+
+/* Batom 3D: fica na borda entre a foto e o nome */
+.palco{position:absolute;z-index:2;right:0;top:-150px;width:40vw;max-width:190px;height:232px;pointer-events:none;view-transition-name:batom}
+.palco astro-island{display:contents}
+.batom{display:block;width:100%;height:100%;border:0;background:none;cursor:pointer;pointer-events:auto;touch-action:pan-y;opacity:0;transition:opacity .4s}
+.batom.pronto{opacity:1}
+
+/* Links */
+.links{margin-top:20px}
+.links h2{font-size:1.375rem;line-height:1.15}
+.links p{margin-top:3px;font-size:.9375rem}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.curso a{
+  min-height:92px;padding:16px 48px 16px 20px;
+  background:var(--batom);color:var(--claro);
+  /* ponta inclinada de um batom deitado */
+  border-radius:10px 88px 34px 10px/10px 96px 30px 10px;
+  transition:background-color .5s;
+}
+.curso h2{font-size:min(1.625rem,6.7vw)}
+.linha a{min-height:76px;padding:14px 0;border-bottom:1.5px solid var(--linha);transition:border-color .15s}
+.curso+.linha{margin-top:8px}
+
+.paleta{flex:none;width:46px;height:46px;padding:5px;border-radius:9px;background:var(--vinho);display:grid;grid-template-columns:repeat(3,1fr);gap:3px;view-transition-name:paleta}
+.paleta i{border-radius:2.5px;background:var(--t)}
+.natal .paleta i{border-radius:50%}
+
+/* Contato */
+.email{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.email a{display:inline-flex;align-items:center;min-height:44px;min-width:0;overflow-wrap:anywhere}
+.email button{flex:none;min-height:44px;padding:0 18px;border:1.5px solid var(--vinho);border-radius:22px;background:none;cursor:pointer;transition:background-color .15s,color .15s}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:8px}
+footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+footer svg{width:20px;height:20px}
+.dev{margin-left:auto;font-size:.875rem}
+
+@media(hover:hover){
+  .curso a:hover{background:color-mix(in srgb,var(--batom),#000 20%)}
+  .linha a:hover{border-color:var(--vinho)}
+  .email button:hover{background:var(--vinho);color:var(--claro)}
+  .email a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.email button:active{background:var(--vinho);color:var(--claro)}
+
+/* Natal */
+.natal .guirlanda{display:block;position:absolute;top:0;left:0;width:100%;height:auto}
+@media(max-width:799px){.natal .foto picture img{object-position:50% 0}}
+
+/* A foto anda mais devagar que a página */
+@supports(animation-timeline:scroll()){
+  @media(max-width:799px) and (prefers-reduced-motion:no-preference){
+    .foto picture img{animation:assentar 1.4s cubic-bezier(.2,.8,.2,1),profundidade linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 400px;animation-composition:replace,add}
+    @keyframes profundidade{to{transform:translateY(90px)}}
+  }
+}
+
+/* Computador: foto inteira na lateral */
+@media(min-width:800px){
+  :root{--foto:min(48vw,66.875vh);--respiro:clamp(40px,5vw,112px)}
+  body{display:grid;grid-template-columns:var(--foto) minmax(0,1fr)}
+  .foto{position:sticky;top:0;height:100vh}
+  .foto picture img{height:100%;object-position:50% 30%}
+  main{align-self:center;width:100%;max-width:calc(30rem + 2*var(--respiro));padding:40px var(--respiro)}
+  h1{font-size:clamp(3.25rem,6.3vw,5.6rem)}
+  .palco{right:calc(var(--respiro) - 16px);top:-40px;width:118px;height:172px}
+}
+/* Tela larga: o batom ganha uma coluna só dele, ao lado dos links */
+@media(min-width:1240px){
+  main{position:static;max-width:calc(25rem + 2*var(--respiro))}
+  h1{font-size:4.8rem}
+  .palco{--inicio:calc(var(--foto) + var(--respiro) + 25rem + 8px);position:fixed;left:var(--inicio);right:auto;top:6vh;width:min(calc(100vw - var(--inicio) - 8px),34rem);max-width:none;height:88vh}
+}

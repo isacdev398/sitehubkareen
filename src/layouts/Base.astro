@@ -1,0 +1,52 @@
+---
+import '../estilos/base.css';
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  tituloPrevia: string;
+  descricaoPrevia: string;
+}
+const { titulo, descricao, caminho, tituloPrevia, descricaoPrevia } = Astro.props;
+const url = new URL(caminho, Astro.site).href;
+const previa = new URL('/img/compartilhar.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR" class="natal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#f3bcb8" />
+    <!-- Natal: de 1º de dezembro a 6 de janeiro. Para desligar antes, tire class="natal" do <html>. -->
+    <script is:inline>{const d=new Date,m=d.getMonth();if(m!=11&&!(m==0&&d.getDate()<7))document.documentElement.classList.remove("natal")}</script>
+    <!-- Cor do batom escolhida nesta visita -->
+    <script is:inline>{const f=()=>{try{const t=JSON.parse(sessionStorage.getItem("tom"));if(t){const s=document.documentElement.style;s.setProperty("--batom",t[1]);s.setProperty("--blush",t[2]);document.querySelector("meta[name=theme-color]").content=t[2]}}catch{}};f();document.addEventListener("prerenderingchange",f);addEventListener("pageshow",e=>e.persisted&&f())}</script>
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/icone-180.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={tituloPrevia} />
+    <meta property="og:description" content={descricaoPrevia} />
+    <meta property="og:image" content={previa} />
+    <meta property="og:image:width" content="856" />
+    <meta property="og:image:height" content="449" />
+    <meta property="og:image:alt" content="Kareen Guimarães maquiada, com a mão no queixo" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fontes/yeseva-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <div class="aviso" role="status"></div>
+    <script>
+      import '../copiar';
+    </script>
+  </body>
+</html>

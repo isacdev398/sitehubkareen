@@ -1,0 +1,50 @@
+@font-face{font-family:Yeseva;src:url(/fontes/yeseva-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(/fontes/outfit.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* Troca de página: uma passada de batom cobre a tela e a outra página aparece atrás dela.
+   A miniatura da paleta cresce até virar a página de cupons. O sentido fica em cada página. */
+@view-transition{navigation:auto}
+/* tinta.webp guarda só o relevo, em cinza: a cor vem do batom escolhido */
+::view-transition{background:url(/img/tinta.webp) center/cover,var(--batom);background-blend-mode:hard-light}
+::view-transition-old(root),::view-transition-new(root){
+  animation:passada .85s cubic-bezier(.5,.1,.3,1) both;mix-blend-mode:normal;
+  mask-size:260% 100%;mask-repeat:no-repeat;
+}
+::view-transition-old(root){mask-image:var(--sai)}
+::view-transition-new(root){mask-image:var(--entra);animation-delay:.2s}
+@keyframes passada{from{mask-position:var(--de) 0}to{mask-position:var(--ate) 0}}
+::view-transition-group(paleta){animation-duration:.75s;animation-delay:.12s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+::view-transition-group(batom){z-index:5}
+
+:root{
+  --blush:#f3bcb8;
+  --vinho:#3d0a1c;
+  --batom:#a81e42;
+  --claro:#fff1ee;
+  --linha:rgb(61 10 28/.22);
+  --tinta-direita:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 100' preserveAspectRatio='none'%3E%3Cpath d='M260 0L108 0Q109.1 1.1 110.2 1.6Q111.3 2.1 112.9 2.6Q114.4 3.2 115.6 3.7Q116.8 4.2 117.0 4.7Q117.3 5.3 117.6 5.8Q118.0 6.3 119.6 6.8Q121.2 7.4 123.8 7.9Q126.3 8.4 128.6 8.9Q131.0 9.5 132.0 10.0Q132.9 10.5 133.2 11.1Q133.5 11.6 133.7 12.1Q133.9 12.6 134.5 13.2Q135.1 13.7 136.2 14.2Q137.2 14.7 138.2 15.3Q139.3 15.8 139.4 16.3Q139.5 16.8 138.3 17.4Q137.1 17.9 135.1 18.4Q133.2 18.9 131.5 19.5Q129.9 20.0 128.5 20.5Q127.1 21.1 125.7 21.6Q124.4 22.1 123.6 22.6Q122.9 23.2 123.2 23.7Q123.6 24.2 124.9 24.7Q126.2 25.3 127.4 25.8Q128.6 26.3 129.0 26.8Q129.3 27.4 129.2 27.9Q129.2 28.4 129.0 28.9Q128.8 29.5 128.4 30.0Q128.1 30.5 127.6 31.1Q127.1 31.6 126.3 32.1Q125.5 32.6 124.3 33.2Q123.1 33.7 121.0 34.2Q118.9 34.7 116.6 35.3Q114.3 35.8 113.0 36.3Q111.6 36.8 111.0 37.4Q110.3 37.9 110.1 38.4Q109.8 38.9 109.9 39.5Q110.0 40.0 111.0 40.5Q112.0 41.1 113.7 41.6Q115.3 42.1 116.5 42.6Q117.8 43.2 117.6 43.7Q117.4 44.2 116.1 44.7Q114.9 45.3 113.9 45.8Q112.9 46.3 113.5 46.8Q114.1 47.4 116.2 47.9Q118.2 48.4 120.3 48.9Q122.3 49.5 122.7 50.0Q123.1 50.5 122.0 51.1Q121.0 51.6 119.7 52.1Q118.5 52.6 118.3 53.2Q118.2 53.7 119.1 54.2Q119.9 54.7 121.0 55.3Q122.1 55.8 122.7 56.3Q123.2 56.8 123.2 57.4Q123.1 57.9 122.9 58.4Q122.7 58.9 122.7 59.5Q122.7 60.0 122.8 60.5Q122.9 61.1 122.9 61.6Q122.9 62.1 123.0 62.6Q123.1 63.2 123.2 63.7Q123.4 64.2 123.3 64.7Q123.3 65.3 123.4 65.8Q123.4 66.3 124.0 66.8Q124.7 67.4 126.1 67.9Q127.6 68.4 129.0 68.9Q130.4 69.5 131.2 70.0Q132.0 70.5 133.1 71.1Q134.2 71.6 135.5 72.1Q136.7 72.6 137.8 73.2Q138.9 73.7 139.6 74.2Q140.3 74.7 140.7 75.3Q141.0 75.8 141.4 76.3Q141.7 76.8 141.5 77.4Q141.3 77.9 140.5 78.4Q139.8 78.9 138.8 79.5Q137.9 80.0 137.0 80.5Q136.2 81.1 135.5 81.6Q134.8 82.1 134.2 82.6Q133.6 83.2 133.0 83.7Q132.5 84.2 132.1 84.7Q131.8 85.3 131.5 85.8Q131.2 86.3 131.1 86.8Q131.0 87.4 131.0 87.9Q130.9 88.4 130.9 88.9Q130.8 89.5 130.8 90.0Q130.9 90.5 131.4 91.1Q132.0 91.6 132.7 92.1Q133.4 92.6 133.8 93.2Q134.2 93.7 133.9 94.2Q133.5 94.7 133.0 95.3Q132.6 95.8 132.9 96.3Q133.3 96.8 134.0 97.4Q134.7 97.9 135.2 98.4Q135.7 98.9 136.0 99.5Q136.2 100.0 136.2 100.0L260 100z'/%3E%3C/svg%3E");
+  --tinta-esquerda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0L108 0Q109.1 1.1 110.2 1.6Q111.3 2.1 112.9 2.6Q114.4 3.2 115.6 3.7Q116.8 4.2 117.0 4.7Q117.3 5.3 117.6 5.8Q118.0 6.3 119.6 6.8Q121.2 7.4 123.8 7.9Q126.3 8.4 128.6 8.9Q131.0 9.5 132.0 10.0Q132.9 10.5 133.2 11.1Q133.5 11.6 133.7 12.1Q133.9 12.6 134.5 13.2Q135.1 13.7 136.2 14.2Q137.2 14.7 138.2 15.3Q139.3 15.8 139.4 16.3Q139.5 16.8 138.3 17.4Q137.1 17.9 135.1 18.4Q133.2 18.9 131.5 19.5Q129.9 20.0 128.5 20.5Q127.1 21.1 125.7 21.6Q124.4 22.1 123.6 22.6Q122.9 23.2 123.2 23.7Q123.6 24.2 124.9 24.7Q126.2 25.3 127.4 25.8Q128.6 26.3 129.0 26.8Q129.3 27.4 129.2 27.9Q129.2 28.4 129.0 28.9Q128.8 29.5 128.4 30.0Q128.1 30.5 127.6 31.1Q127.1 31.6 126.3 32.1Q125.5 32.6 124.3 33.2Q123.1 33.7 121.0 34.2Q118.9 34.7 116.6 35.3Q114.3 35.8 113.0 36.3Q111.6 36.8 111.0 37.4Q110.3 37.9 110.1 38.4Q109.8 38.9 109.9 39.5Q110.0 40.0 111.0 40.5Q112.0 41.1 113.7 41.6Q115.3 42.1 116.5 42.6Q117.8 43.2 117.6 43.7Q117.4 44.2 116.1 44.7Q114.9 45.3 113.9 45.8Q112.9 46.3 113.5 46.8Q114.1 47.4 116.2 47.9Q118.2 48.4 120.3 48.9Q122.3 49.5 122.7 50.0Q123.1 50.5 122.0 51.1Q121.0 51.6 119.7 52.1Q118.5 52.6 118.3 53.2Q118.2 53.7 119.1 54.2Q119.9 54.7 121.0 55.3Q122.1 55.8 122.7 56.3Q123.2 56.8 123.2 57.4Q123.1 57.9 122.9 58.4Q122.7 58.9 122.7 59.5Q122.7 60.0 122.8 60.5Q122.9 61.1 122.9 61.6Q122.9 62.1 123.0 62.6Q123.1 63.2 123.2 63.7Q123.4 64.2 123.3 64.7Q123.3 65.3 123.4 65.8Q123.4 66.3 124.0 66.8Q124.7 67.4 126.1 67.9Q127.6 68.4 129.0 68.9Q130.4 69.5 131.2 70.0Q132.0 70.5 133.1 71.1Q134.2 71.6 135.5 72.1Q136.7 72.6 137.8 73.2Q138.9 73.7 139.6 74.2Q140.3 74.7 140.7 75.3Q141.0 75.8 141.4 76.3Q141.7 76.8 141.5 77.4Q141.3 77.9 140.5 78.4Q139.8 78.9 138.8 79.5Q137.9 80.0 137.0 80.5Q136.2 81.1 135.5 81.6Q134.8 82.1 134.2 82.6Q133.6 83.2 133.0 83.7Q132.5 84.2 132.1 84.7Q131.8 85.3 131.5 85.8Q131.2 86.3 131.1 86.8Q131.0 87.4 131.0 87.9Q130.9 88.4 130.9 88.9Q130.8 89.5 130.8 90.0Q130.9 90.5 131.4 91.1Q132.0 91.6 132.7 92.1Q133.4 92.6 133.8 93.2Q134.2 93.7 133.9 94.2Q133.5 94.7 133.0 95.3Q132.6 95.8 132.9 96.3Q133.3 96.8 134.0 97.4Q134.7 97.9 135.2 98.4Q135.7 98.9 136.0 99.5Q136.2 100.0 136.2 100.0L0 100z'/%3E%3C/svg%3E");
+  --margem:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--blush)}
+body{font:500 1rem/1.45 Outfit,system-ui,sans-serif;color:var(--vinho);-webkit-tap-highlight-color:transparent}
+a,button{color:inherit;font:inherit;touch-action:manipulation}
+a{text-decoration:none}
+ul{list-style:none}
+h1,h2{font-family:Yeseva,Georgia,serif;font-weight:400}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px;border-radius:4px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.guirlanda,.so-natal{display:none}
+.natal .so-natal{display:inline}
+.natal .sem-natal{display:none}
+
+.aviso{position:fixed;z-index:10;left:var(--margem);right:var(--margem);bottom:calc(20px + env(safe-area-inset-bottom));max-width:26rem;margin:auto;padding:14px 20px;border-radius:14px;background:var(--claro);color:var(--vinho);box-shadow:0 1px 2px rgb(61 10 28/.3),0 10px 28px rgb(61 10 28/.35);text-align:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}
+.aviso.visivel{opacity:1;visibility:visible;transform:none}
+.aviso b{font-weight:500;user-select:all;-webkit-user-select:all}
+
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,::before,::after{transition-duration:.01ms!important;animation:none!important}
+}
